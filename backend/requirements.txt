@@ -1,0 +1,31 @@
+# Vortex backend. Python 3.11 to 3.13.
+# Install PyTorch and torchvision first, then this file (pip keeps the builds you installed):
+#   NVIDIA GPU:  pip install torch torchvision --index-url https://download.pytorch.org/whl/cu132
+#   CPU only:    pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+# The backend uses the GPU when PyTorch can drive it and falls back to the CPU otherwise
+# (VORTEX_DEVICE=auto|cuda|cuda:N|cpu). See docs/run-on-windows.md.
+torch>=2.3
+torchvision>=0.18            # SAFE's model code imports torchvision.transforms; install it with torch, from the same index
+numpy>=1.26
+pillow>=10.3
+pillow-heif>=0.18           # HEIC/HEIF photos (iPhone, many Android phones), decoded with libheif
+opencv-python-headless>=4.9
+scipy>=1.12
+scikit-image>=0.22
+scikit-learn>=1.4
+PyWavelets>=1.5
+ExifRead>=3.0
+c2pa-python>=0.39
+rapidocr-onnxruntime>=1.2.3   # visible AI-label reader (Apache-2.0, bundles PP-OCRv3 ONNX models); pulls in opencv-python
+onnxruntime>=1.17
+fastapi>=0.110
+uvicorn>=0.29
+python-multipart>=0.0.9
+# needed by the upstream model code fetched into third_party/
+kornia>=0.7
+pytorch-wavelets>=1.3
+yacs>=0.1.8
+setuptools<81                 # SAFE's model code imports pkg_resources
+# tests
+pytest>=8
+httpx>=0.27

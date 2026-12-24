@@ -1,0 +1,324 @@
+/* ------------------------------------------------------------------
+   Vortex design tokens
+   Colour scheme taken from page 2 of the Canva reference (Vortex.pdf):
+   pure black ground + crimson arcs. Sampled values:
+     arc edge   #5F1521   arc mid #310A11   arc core #1A0507
+     red text   #952134 (page 4 headline copy)
+------------------------------------------------------------------- */
+:root {
+  --black: #000000;
+  --ink-900: #050102;
+  --ink-800: #0b0304;
+  --crimson-950: #1a0507;
+  --crimson-900: #310a11;
+  --crimson-800: #4f111b;
+  --crimson-700: #5f1521;
+  --crimson-600: #7a1b2b;
+  --crimson-500: #952134;
+  --crimson-400: #b8304a;
+  --crimson-300: #e0566f;
+  --rose-200: #f3b8c2;
+
+  --white: #ffffff;
+  --text: #f6f1f2;
+  --text-dim: rgba(246, 241, 242, 0.66);
+  --text-faint: rgba(246, 241, 242, 0.42);
+
+  /* verdict colours: crimson for fake, cool silver for real, amber for unclear */
+  --fake: #ff4d67;
+  --real: #cfe3dc;
+  --real-glow: #8fd3bd;
+  --unclear: #e9a85b;
+  --ai: #d68cff;
+
+  /* AC Steelfish is the font chosen in Canva. If it is installed on the
+     machine it is used; otherwise League Gothic (open licence, near-identical
+     tall condensed grotesque) is loaded from the bundle. */
+  --font-display: 'AC Steelfish', 'Steelfish', 'League Gothic', 'Oswald', Impact, sans-serif;
+  --font-body: 'Inter Variable', 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+
+  --radius-lg: 28px;
+  --radius-md: 20px;
+  --radius-sm: 14px;
+  --radius-pill: 999px;
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-glass: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html, body, #root { height: 100%; }
+body {
+  margin: 0;
+  background: var(--black);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+::selection { background: var(--crimson-500); color: #fff; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; }
+img { display: block; max-width: 100%; }
+
+.display { font-family: var(--font-display); text-transform: uppercase; letter-spacing: 0.01em; line-height: 0.92; font-weight: 400; }
+.mono { font-family: var(--font-mono); font-size: 12.5px; letter-spacing: 0; }
+.eyebrow { font-family: var(--font-display); text-transform: uppercase; color: var(--crimson-500); font-size: 26px; letter-spacing: 0.02em; }
+.dim { color: var(--text-dim); }
+.faint { color: var(--text-faint); }
+.red { color: var(--crimson-500); }
+
+/* thin crimson scrollbar */
+* { scrollbar-width: thin; scrollbar-color: var(--crimson-700) transparent; }
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-thumb { background: var(--crimson-800); border-radius: 10px; border: 3px solid #000; }
+
+:focus-visible { outline: 2px solid var(--crimson-300); outline-offset: 3px; border-radius: 10px; }
+
+/* ------------------------------------------------------------------
+   LIQUID GLASS
+   Layers, bottom to top:
+     1. backdrop: blur + saturation, plus (Chromium only) an SVG
+        displacement filter that bends the backdrop near the edges,
+        the "lensing" from the reference
+     2. body tint: a faint white-to-crimson wash
+     3. ::before  metallic rim: gradient border painted through a mask
+     4. ::after   specular sheen that follows the pointer (--mx, --my)
+------------------------------------------------------------------- */
+.glass {
+  --mx: 50%;
+  --my: 0%;
+  --glass-tint: rgba(255, 255, 255, 0.045);
+  --glass-blur: 18px;
+  --rim-strength: 0.55;
+  position: relative;
+  isolation: isolate;
+  border-radius: var(--radius-lg);
+  background:
+    linear-gradient(160deg, rgba(255, 255, 255, 0.09) 0%, rgba(255, 255, 255, 0.025) 38%, rgba(149, 33, 52, 0.06) 100%),
+    var(--glass-tint);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(170%) brightness(1.08);
+  backdrop-filter: blur(var(--glass-blur)) saturate(170%) brightness(1.08);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.55),
+    inset 0 0 22px rgba(255, 255, 255, 0.035),
+    0 18px 50px -18px rgba(0, 0, 0, 0.9),
+    0 2px 6px rgba(0, 0, 0, 0.45);
+  transition: box-shadow 0.45s var(--ease-out), transform 0.45s var(--ease-out), background 0.45s var(--ease-out);
+}
+/* Chromium paints SVG filters in backdrop-filter; the class is set from JS */
+.lens-on .glass[data-lens] {
+  -webkit-backdrop-filter: var(--lens-filter) blur(var(--glass-blur)) saturate(170%) brightness(1.08);
+  backdrop-filter: var(--lens-filter) blur(var(--glass-blur)) saturate(170%) brightness(1.08);
+}
+.glass::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background:
+    radial-gradient(120% 80% at var(--mx) var(--my), rgba(255, 255, 255, calc(var(--rim-strength) + 0.25)) 0%, transparent 55%),
+    linear-gradient(140deg,
+      rgba(255, 255, 255, var(--rim-strength)) 0%,
+      rgba(255, 255, 255, 0.08) 22%,
+      rgba(149, 33, 52, 0.55) 52%,
+      rgba(255, 255, 255, 0.06) 74%,
+      rgba(255, 255, 255, 0.35) 100%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  pointer-events: none;
+  z-index: 2;
+}
+.glass::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background:
+    radial-gradient(60% 45% at var(--mx) var(--my), rgba(255, 255, 255, 0.10), transparent 70%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.07) 0%, transparent 28%);
+  opacity: 0.7;
+  pointer-events: none;
+  z-index: -1;
+  transition: opacity 0.4s var(--ease-out);
+}
+.glass.is-interactive:hover::after { opacity: 1; }
+.glass.is-interactive:hover {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.3),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.55),
+    inset 0 0 30px rgba(255, 255, 255, 0.05),
+    0 24px 60px -18px rgba(0, 0, 0, 0.95),
+    0 0 0 1px rgba(149, 33, 52, 0.25),
+    0 0 40px -8px rgba(149, 33, 52, 0.45);
+}
+.glass--strong { --glass-tint: rgba(255, 255, 255, 0.07); --glass-blur: 26px; }
+.glass--crimson {
+  --glass-tint: rgba(149, 33, 52, 0.16);
+  --rim-strength: 0.7;
+}
+.glass--flat { box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), inset 0 -1px 0 rgba(0, 0, 0, 0.4); }
+
+/* ------------------------------------------------------------------
+   Liquid metal buttons
+------------------------------------------------------------------- */
+.lbtn {
+  --mx: 50%;
+  --my: 50%;
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border: 0;
+  cursor: pointer;
+  user-select: none;
+  white-space: nowrap;
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  font-size: 24px;
+  line-height: 1;
+  padding: 14px 26px 12px;
+  border-radius: var(--radius-pill);
+  color: var(--text);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.04) 48%, rgba(255, 255, 255, 0.08) 100%);
+  -webkit-backdrop-filter: blur(14px) saturate(180%);
+  backdrop-filter: blur(14px) saturate(180%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.45),
+    inset 0 -2px 4px rgba(0, 0, 0, 0.5),
+    inset 0 0 12px rgba(255, 255, 255, 0.06),
+    0 10px 24px -10px rgba(0, 0, 0, 0.9);
+  transition: box-shadow 0.35s var(--ease-out), color 0.25s, background 0.35s;
+}
+.lbtn::before { /* brushed-metal rim */
+  content: '';
+  position: absolute;
+  inset: 0;
+  padding: 1.2px;
+  border-radius: inherit;
+  background: conic-gradient(from 200deg at var(--mx) var(--my),
+    rgba(255,255,255,0.85), rgba(255,255,255,0.15) 18%, rgba(149,33,52,0.8) 38%,
+    rgba(255,255,255,0.1) 58%, rgba(255,255,255,0.7) 78%, rgba(255,255,255,0.85));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  pointer-events: none;
+}
+.lbtn::after { /* specular hotspot */
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(70px 40px at var(--mx) var(--my), rgba(255,255,255,0.35), transparent 70%);
+  opacity: 0;
+  transition: opacity 0.3s var(--ease-out);
+  z-index: -1;
+  pointer-events: none;
+}
+.lbtn:hover::after { opacity: 1; }
+.lbtn:hover {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.55),
+    inset 0 -2px 4px rgba(0, 0, 0, 0.5),
+    inset 0 0 16px rgba(255, 255, 255, 0.1),
+    0 12px 30px -10px rgba(0, 0, 0, 0.9),
+    0 0 28px -6px rgba(149, 33, 52, 0.7);
+}
+.lbtn[disabled], .lbtn[aria-disabled='true'] { opacity: 0.45; cursor: not-allowed; }
+.lbtn--primary {
+  background:
+    linear-gradient(180deg, rgba(224, 86, 111, 0.55) 0%, rgba(149, 33, 52, 0.55) 45%, rgba(95, 21, 33, 0.75) 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 210, 218, 0.75),
+    inset 0 -3px 6px rgba(26, 5, 7, 0.65),
+    inset 0 0 18px rgba(255, 140, 160, 0.18),
+    0 14px 30px -12px rgba(149, 33, 52, 0.9);
+}
+.lbtn--primary:hover {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 220, 226, 0.9),
+    inset 0 -3px 6px rgba(26, 5, 7, 0.65),
+    inset 0 0 22px rgba(255, 140, 160, 0.28),
+    0 16px 36px -10px rgba(149, 33, 52, 1),
+    0 0 40px -4px rgba(184, 48, 74, 0.75);
+}
+.lbtn--sm { font-size: 19px; padding: 10px 18px 9px; }
+.lbtn--icon { padding: 10px; font-size: 18px; aspect-ratio: 1; }
+.lbtn--text { background: transparent; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; padding: 8px 6px; }
+.lbtn--text::before { display: none; }
+.lbtn--text:hover { box-shadow: none; color: var(--crimson-300); }
+.lbtn--danger { color: var(--rose-200); }
+
+.lbtn .spin { animation: spin 0.9s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* shimmering skeleton */
+.skeleton {
+  border-radius: 10px;
+  background: linear-gradient(90deg, rgba(255,255,255,0.04) 0%, rgba(255,255,255,0.12) 40%, rgba(255,255,255,0.04) 80%);
+  background-size: 300% 100%;
+  animation: shimmer 1.4s var(--ease-out) infinite;
+}
+@keyframes shimmer { from { background-position: 100% 0; } to { background-position: -100% 0; } }
+
+/* ------------------------------------------------------------------
+   Layout
+------------------------------------------------------------------- */
+.app-shell { position: relative; min-height: 100%; z-index: 1; }
+.page { max-width: 1320px; margin: 0 auto; padding: 18px 40px 80px; }
+@media (max-width: 760px) { .page { padding: 12px 18px 64px; } }
+.grid { display: grid; gap: 20px; }
+.row { display: flex; align-items: center; gap: 14px; }
+.spread { display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+.card-pad { padding: 24px 26px; }
+.section-title { font-family: var(--font-display); text-transform: uppercase; font-size: 30px; letter-spacing: 0.02em; margin: 0; line-height: 1; }
+.label { font-family: var(--font-display); text-transform: uppercase; font-size: 17px; letter-spacing: 0.05em; color: var(--text-faint); }
+
+/* tables */
+.vx-table { width: 100%; border-collapse: separate; border-spacing: 0; }
+.vx-table th { text-align: left; font-family: var(--font-display); text-transform: uppercase; font-weight: 400; font-size: 16px; letter-spacing: 0.06em; color: var(--text-faint); padding: 10px 12px; border-bottom: 1px solid rgba(255,255,255,0.08); }
+.vx-table td { padding: 13px 12px; border-bottom: 1px solid rgba(255,255,255,0.06); font-size: 14px; }
+.vx-table tbody tr { cursor: pointer; transition: background 0.25s var(--ease-out); }
+.vx-table tbody tr:hover { background: linear-gradient(90deg, rgba(149,33,52,0.22), rgba(149,33,52,0.04)); }
+.vx-table tbody tr:last-child td { border-bottom: 0; }
+
+/* text inputs */
+.vx-input {
+  width: 100%;
+  border: 0;
+  outline: 0;
+  border-radius: var(--radius-pill);
+  padding: 13px 18px 13px 44px;
+  color: var(--text);
+  background: rgba(255,255,255,0.05);
+  box-shadow: inset 0 1px 2px rgba(0,0,0,0.6), inset 0 -1px 0 rgba(255,255,255,0.12), 0 0 0 1px rgba(255,255,255,0.08);
+  transition: box-shadow 0.3s var(--ease-out), background 0.3s;
+}
+.vx-input:focus { background: rgba(255,255,255,0.08); box-shadow: inset 0 1px 2px rgba(0,0,0,0.6), 0 0 0 1px rgba(184,48,74,0.8), 0 0 24px -6px rgba(149,33,52,0.8); }
+.vx-input::placeholder { color: var(--text-faint); }
+
+/* print: the report page prints as a clean white document */
+@media print {
+  body { background: #fff !important; color: #111 !important; }
+  .no-print, .vx-bg, nav { display: none !important; }
+  .print-doc { background: #fff !important; color: #111 !important; box-shadow: none !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+  .print-doc::before, .print-doc::after { display: none !important; }
+  .print-doc * { color: #111 !important; }
+  .page { padding: 0 !important; max-width: none !important; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
+}

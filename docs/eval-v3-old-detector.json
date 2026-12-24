@@ -1,0 +1,117 @@
+{
+ "all": {
+  "n": 355,
+  "fpr": 0.1315,
+  "fnr": 0.0986,
+  "inconclusive": 0.6028,
+  "ai_flagged": 0.2394,
+  "auc": 0.6779
+ },
+ "by_kind": {
+  "fcf_q92": {
+   "n": 16,
+   "fpr": null,
+   "fnr": 0.25,
+   "inconclusive": 0.6875,
+   "ai_flagged": 0.0625
+  },
+  "fcf_wa": {
+   "n": 16,
+   "fpr": null,
+   "fnr": 0.0,
+   "inconclusive": 0.5625,
+   "ai_flagged": 0.4375
+  },
+  "lama_q92": {
+   "n": 12,
+   "fpr": null,
+   "fnr": 0.1667,
+   "inconclusive": 0.8333,
+   "ai_flagged": 0.0
+  },
+  "lama_wa": {
+   "n": 12,
+   "fpr": null,
+   "fnr": 0.0,
+   "inconclusive": 0.6667,
+   "ai_flagged": 0.3333
+  },
+  "ldm_q92": {
+   "n": 5,
+   "fpr": null,
+   "fnr": 0.0,
+   "inconclusive": 0.8,
+   "ai_flagged": 0.2
+  },
+  "ldm_wa": {
+   "n": 5,
+   "fpr": null,
+   "fnr": 0.0,
+   "inconclusive": 0.4,
+   "ai_flagged": 0.6
+  },
+  "mat_q92": {
+   "n": 16,
+   "fpr": null,
+   "fnr": 0.125,
+   "inconclusive": 0.75,
+   "ai_flagged": 0.125
+  },
+  "mat_wa": {
+   "n": 16,
+   "fpr": null,
+   "fnr": 0.125,
+   "inconclusive": 0.4375,
+   "ai_flagged": 0.4375
+  },
+  "migan_q92": {
+   "n": 12,
+   "fpr": null,
+   "fnr": 0.0833,
+   "inconclusive": 0.8333,
+   "ai_flagged": 0.0833
+  },
+  "migan_wa": {
+   "n": 12,
+   "fpr": null,
+   "fnr": 0.0833,
+   "inconclusive": 0.3333,
+   "ai_flagged": 0.5833
+  },
+  "real_orig": {
+   "n": 71,
+   "fpr": 0.0,
+   "fnr": null,
+   "inconclusive": 0.3944,
+   "ai_flagged": null
+  },
+  "real_q92": {
+   "n": 71,
+   "fpr": 0.0141,
+   "fnr": null,
+   "inconclusive": 0.7324,
+   "ai_flagged": null
+  },
+  "real_wa": {
+   "n": 71,
+   "fpr": 0.3803,
+   "fnr": null,
+   "inconclusive": 0.5634,
+   "ai_flagged": null
+  },
+  "zits_q92": {
+   "n": 10,
+   "fpr": null,
+   "fnr": 0.2,
+   "inconclusive": 0.8,
+   "ai_flagged": 0.0
+  },
+  "zits_wa": {
+   "n": 10,
+   "fpr": null,
+   "fnr": 0.0,
+   "inconclusive": 0.9,
+   "ai_flagged": 0.1
+  }
+ }
+}

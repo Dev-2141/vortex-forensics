@@ -1,0 +1,124 @@
+{
+ "name": "Vortex whole-picture check (NPR + SAFE + TraceNet map statistics)",
+ "dataset": "Vortex eval v3 full: 956 pictures of 512 x 512 from 237 photos; AI ones redrawn whole by an AI autoencoder (ldm_vae, taef1, taesd, taesd3, taesdxl)",
+ "fitted_on": "524 calibration pictures",
+ "measured_on": "432 test pictures",
+ "verdict": {
+  "n": 432,
+  "false_positive_rate": 0.1157,
+  "false_negative_rate": 0.0926,
+  "inconclusive_rate": 0.6759,
+  "ai_flagged_rate": 0.1574,
+  "auc": 0.6199,
+  "thresholds": {
+   "no_ai_below": 0.3725,
+   "ai_above": 0.6519
+  }
+ },
+ "single_score_auc": {
+  "npr_mean": 0.4698,
+  "npr_p90": 0.4697,
+  "safe_mean": 0.4632,
+  "safe_p90": 0.4594,
+  "tn_mean": 0.5987,
+  "tn_p50": 0.5914,
+  "tn_p90": 0.6173
+ },
+ "by_generator": {
+  "ldm_vae": {
+   "n": 48,
+   "false_positive_rate": null,
+   "false_negative_rate": 0.2083,
+   "inconclusive_rate": 0.7292,
+   "ai_flagged_rate": 0.0625,
+   "auc_vs_all_real": 0.4823
+  },
+  "taef1": {
+   "n": 40,
+   "false_positive_rate": null,
+   "false_negative_rate": 0.025,
+   "inconclusive_rate": 0.75,
+   "ai_flagged_rate": 0.225,
+   "auc_vs_all_real": 0.647
+  },
+  "taesd": {
+   "n": 44,
+   "false_positive_rate": null,
+   "false_negative_rate": 0.0227,
+   "inconclusive_rate": 0.7273,
+   "ai_flagged_rate": 0.25,
+   "auc_vs_all_real": 0.7263
+  },
+  "taesd3": {
+   "n": 44,
+   "false_positive_rate": null,
+   "false_negative_rate": 0.1591,
+   "inconclusive_rate": 0.75,
+   "ai_flagged_rate": 0.0909,
+   "auc_vs_all_real": 0.5755
+  },
+  "taesdxl": {
+   "n": 40,
+   "false_positive_rate": null,
+   "false_negative_rate": 0.025,
+   "inconclusive_rate": 0.8,
+   "ai_flagged_rate": 0.175,
+   "auc_vs_all_real": 0.6898
+  }
+ },
+ "by_saving": {
+  "q95": {
+   "n": 216,
+   "false_positive_rate": 0.1944,
+   "false_negative_rate": 0.1667,
+   "inconclusive_rate": 0.5324,
+   "ai_flagged_rate": 0.213
+  },
+  "q75": {
+   "n": 216,
+   "false_positive_rate": 0.037,
+   "false_negative_rate": 0.0185,
+   "inconclusive_rate": 0.8194,
+   "ai_flagged_rate": 0.1019
+  }
+ },
+ "weights": {
+  "features": [
+   "npr_mean",
+   "npr_p90",
+   "safe_mean",
+   "safe_p90",
+   "tn_mean",
+   "tn_p50",
+   "tn_p90"
+  ],
+  "mean": [
+   0.005610435741574534,
+   0.013615513923573849,
+   0.09497268379651248,
+   0.1351262365335435,
+   0.3352202769373997,
+   0.30044010306889674,
+   0.6333886240846709
+  ],
+  "scale": [
+   0.043140250913252756,
+   0.09968604568268141,
+   0.09180978939492877,
+   0.1443970225021826,
+   0.18860386547060332,
+   0.22647990384277844,
+   0.2637004182048944
+  ],
+  "coef": [
+   -0.3169482382555247,
+   0.27366874276089703,
+   -0.2546727498142333,
+   -0.012193191212063166,
+   0.20142184304272878,
+   0.22112598120180327,
+   0.05829495061491997
+  ],
+  "intercept": -0.0012466797095509739
+ }
+}

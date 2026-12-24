@@ -1,0 +1,495 @@
+{
+ "summary": {
+  "dataset": "Vortex eval v1: camera JPEGs from the metadata-extractor-images corpus, AI-inpainted with LaMa, MAT, MI-GAN and latent diffusion (IOPaint); latent-diffusion images also passed whole through the model's autoencoder (ldm_vae, the 'regenerated' case); every image saved at JPEG q92 and WhatsApp-style (75% size, q75)",
+  "verdict": {
+   "test_images": 332,
+   "real": 74,
+   "ai_edited": 258,
+   "auc": 0.7745,
+   "inconclusive_rate": 0.3916,
+   "false_positive_rate": 0.1216,
+   "false_negative_rate": 0.1705,
+   "accuracy_when_decided": 0.7376,
+   "fpr_95ci": [
+    0.0653,
+    0.2153
+   ],
+   "fnr_95ci": [
+    0.1296,
+    0.2212
+   ],
+   "thresholds": {
+    "no_ai_below": 0.3943,
+    "ai_above": 0.6837
+   },
+   "forced_binary_at_0_5": {
+    "n": 332,
+    "accuracy": 0.7108,
+    "false_positive_rate": 0.3243,
+    "false_negative_rate": 0.2791,
+    "tp": 186,
+    "tn": 50,
+    "fp": 24,
+    "fn": 72
+   }
+  },
+  "localization": {
+   "fused_mean_f1": 0.4863,
+   "fused_mean_iou": 0.366,
+   "fused_mean_pixel_auc": 0.8252,
+   "real_images_mean_false_red_area": 0.2354,
+   "fused_mean_f1_after_gate": 0.2953,
+   "edits_painted_red_iou_0_25_after_gate": 0.3667,
+   "real_images_mean_false_red_area_after_gate": 0.0556,
+   "real_images_with_any_red_after_gate": 0.1216,
+   "per_map_pixel_auc": {
+    "cfa": 0.753,
+    "double_jpeg": 0.473,
+    "ela": 0.4444,
+    "jpeg_ghost": 0.5581,
+    "noise": 0.6001,
+    "npr_tiles": 0.4856,
+    "pscc": 0.444,
+    "residual": 0.66,
+    "safe_tiles": 0.5109,
+    "spectral_tiles": 0.4968,
+    "tracenet": 0.7807
+   },
+   "per_generator": [
+    {
+     "generator": "lama",
+     "condition": "q92",
+     "n": 37,
+     "f1": 0.5788,
+     "iou": 0.4617
+    },
+    {
+     "generator": "lama",
+     "condition": "whatsapp",
+     "n": 37,
+     "f1": 0.3768,
+     "iou": 0.2429
+    },
+    {
+     "generator": "ldm",
+     "condition": "q92",
+     "n": 9,
+     "f1": 0.5307,
+     "iou": 0.4073
+    },
+    {
+     "generator": "ldm",
+     "condition": "whatsapp",
+     "n": 9,
+     "f1": 0.3426,
+     "iou": 0.2139
+    },
+    {
+     "generator": "ldm_vae",
+     "condition": "q92",
+     "n": 9,
+     "f1": 0.4411,
+     "iou": 0.3315
+    },
+    {
+     "generator": "ldm_vae",
+     "condition": "whatsapp",
+     "n": 9,
+     "f1": 0.353,
+     "iou": 0.2282
+    },
+    {
+     "generator": "mat",
+     "condition": "q92",
+     "n": 37,
+     "f1": 0.6342,
+     "iou": 0.5169
+    },
+    {
+     "generator": "mat",
+     "condition": "whatsapp",
+     "n": 37,
+     "f1": 0.2768,
+     "iou": 0.1725
+    },
+    {
+     "generator": "migan",
+     "condition": "q92",
+     "n": 37,
+     "f1": 0.6659,
+     "iou": 0.5514
+    },
+    {
+     "generator": "migan",
+     "condition": "whatsapp",
+     "n": 37,
+     "f1": 0.4097,
+     "iou": 0.2775
+    }
+   ],
+   "grid": "256x256",
+   "threshold": 0.575
+  },
+  "median_runtime_s_cpu": 18.39,
+  "threat_scan_on_clean_images": {
+   "clean_images": 120,
+   "stego_indicator_rate": 0.0833,
+   "any_medium_or_higher_threat_rate": 0.0833
+  }
+ },
+ "verdict": {
+  "test_images": 332,
+  "real": 74,
+  "ai_edited": 258,
+  "auc": 0.7745,
+  "inconclusive_rate": 0.3916,
+  "false_positive_rate": 0.1216,
+  "false_negative_rate": 0.1705,
+  "accuracy_when_decided": 0.7376,
+  "fpr_95ci": [
+   0.0653,
+   0.2153
+  ],
+  "fnr_95ci": [
+   0.1296,
+   0.2212
+  ],
+  "thresholds": {
+   "no_ai_below": 0.3943,
+   "ai_above": 0.6837
+  },
+  "forced_binary_at_0_5": {
+   "n": 332,
+   "accuracy": 0.7108,
+   "false_positive_rate": 0.3243,
+   "false_negative_rate": 0.2791,
+   "tp": 186,
+   "tn": 50,
+   "fp": 24,
+   "fn": 72
+  }
+ },
+ "checks": {
+  "cfa": {
+   "n": 332,
+   "auc": 0.5191,
+   "flag_rate_on_real": 0.0,
+   "flag_rate_on_ai": 0.0,
+   "pass_rate_on_ai": 0.0,
+   "inconclusive_share": 0.994,
+   "status_rule": "calibrated (weak, never counted as a flag)"
+  },
+  "compression": {
+   "n": 332,
+   "auc": 0.5332,
+   "flag_rate_on_real": 0.0,
+   "flag_rate_on_ai": 0.0,
+   "pass_rate_on_ai": 0.0349,
+   "inconclusive_share": 0.9639,
+   "status_rule": "calibrated (weak, never counted as a flag)"
+  },
+  "copymove": {
+   "n": 332,
+   "auc": 0.4971,
+   "flag_rate_on_real": 0.0135,
+   "flag_rate_on_ai": 0.0078,
+   "pass_rate_on_ai": 0.9922,
+   "inconclusive_share": 0.0,
+   "status_rule": "rule-based"
+  },
+  "ela": {
+   "n": 332,
+   "auc": 0.5197,
+   "flag_rate_on_real": 0.0,
+   "flag_rate_on_ai": 0.0,
+   "pass_rate_on_ai": 0.0,
+   "inconclusive_share": 1.0,
+   "status_rule": "calibrated (weak, never counted as a flag)"
+  },
+  "frequency": {
+   "n": 332,
+   "auc": 0.4904,
+   "flag_rate_on_real": 0.0,
+   "flag_rate_on_ai": 0.0,
+   "pass_rate_on_ai": 0.9922,
+   "inconclusive_share": 0.012,
+   "status_rule": "calibrated (weak, never counted as a flag)"
+  },
+  "mantranet": {
+   "n": 4,
+   "auc": 0.75,
+   "flag_rate_on_real": 0.0,
+   "flag_rate_on_ai": 0.0,
+   "pass_rate_on_ai": 0.0,
+   "inconclusive_share": 1.0,
+   "status_rule": "calibrated"
+  },
+  "metadata": {
+   "n": 332,
+   "auc": 0.5,
+   "flag_rate_on_real": 0.0,
+   "flag_rate_on_ai": 0.0,
+   "pass_rate_on_ai": 0.0,
+   "inconclusive_share": 1.0,
+   "status_rule": "rule-based"
+  },
+  "noise": {
+   "n": 332,
+   "auc": 0.5196,
+   "flag_rate_on_real": 0.0,
+   "flag_rate_on_ai": 0.0,
+   "pass_rate_on_ai": 0.8643,
+   "inconclusive_share": 0.1265,
+   "status_rule": "calibrated (weak, never counted as a flag)"
+  },
+  "npr": {
+   "n": 332,
+   "auc": 0.4929,
+   "flag_rate_on_real": 0.0,
+   "flag_rate_on_ai": 0.0,
+   "pass_rate_on_ai": 0.9341,
+   "inconclusive_share": 0.0633,
+   "status_rule": "calibrated (weak, never counted as a flag)"
+  },
+  "pscc": {
+   "n": 332,
+   "auc": 0.5091,
+   "flag_rate_on_real": 0.0,
+   "flag_rate_on_ai": 0.0,
+   "pass_rate_on_ai": 0.7519,
+   "inconclusive_share": 0.247,
+   "status_rule": "calibrated (weak, never counted as a flag)"
+  },
+  "safe": {
+   "n": 332,
+   "auc": 0.4982,
+   "flag_rate_on_real": 0.0,
+   "flag_rate_on_ai": 0.0,
+   "pass_rate_on_ai": 0.7984,
+   "inconclusive_share": 0.2018,
+   "status_rule": "calibrated (weak, never counted as a flag)"
+  },
+  "tracenet": {
+   "n": 332,
+   "auc": 0.7293,
+   "flag_rate_on_real": 0.1486,
+   "flag_rate_on_ai": 0.469,
+   "pass_rate_on_ai": 0.0969,
+   "inconclusive_share": 0.4428,
+   "status_rule": "calibrated"
+  }
+ },
+ "breakdown": [
+  {
+   "generator": "lama",
+   "condition": "q92",
+   "n": 37,
+   "flagged_ai": 0.6486,
+   "called_original": 0.1622,
+   "inconclusive": 0.1892,
+   "mean_probability": 0.6588
+  },
+  {
+   "generator": "lama",
+   "condition": "whatsapp",
+   "n": 37,
+   "flagged_ai": 0.1892,
+   "called_original": 0.2973,
+   "inconclusive": 0.5135,
+   "mean_probability": 0.5048
+  },
+  {
+   "generator": "ldm",
+   "condition": "q92",
+   "n": 9,
+   "flagged_ai": 0.2222,
+   "called_original": 0.0,
+   "inconclusive": 0.7778,
+   "mean_probability": 0.589
+  },
+  {
+   "generator": "ldm",
+   "condition": "whatsapp",
+   "n": 9,
+   "flagged_ai": 0.1111,
+   "called_original": 0.2222,
+   "inconclusive": 0.6667,
+   "mean_probability": 0.5263
+  },
+  {
+   "generator": "ldm_vae",
+   "condition": "q92",
+   "n": 9,
+   "flagged_ai": 0.4444,
+   "called_original": 0.0,
+   "inconclusive": 0.5556,
+   "mean_probability": 0.6464
+  },
+  {
+   "generator": "ldm_vae",
+   "condition": "whatsapp",
+   "n": 9,
+   "flagged_ai": 0.1111,
+   "called_original": 0.2222,
+   "inconclusive": 0.6667,
+   "mean_probability": 0.5177
+  },
+  {
+   "generator": "mat",
+   "condition": "q92",
+   "n": 37,
+   "flagged_ai": 0.6216,
+   "called_original": 0.1622,
+   "inconclusive": 0.2162,
+   "mean_probability": 0.6677
+  },
+  {
+   "generator": "mat",
+   "condition": "whatsapp",
+   "n": 37,
+   "flagged_ai": 0.1622,
+   "called_original": 0.2973,
+   "inconclusive": 0.5405,
+   "mean_probability": 0.5143
+  },
+  {
+   "generator": "migan",
+   "condition": "q92",
+   "n": 37,
+   "flagged_ai": 0.8378,
+   "called_original": 0.1081,
+   "inconclusive": 0.0541,
+   "mean_probability": 0.7374
+  },
+  {
+   "generator": "migan",
+   "condition": "whatsapp",
+   "n": 37,
+   "flagged_ai": 0.3514,
+   "called_original": 0.0541,
+   "inconclusive": 0.5946,
+   "mean_probability": 0.6142
+  },
+  {
+   "generator": "none",
+   "condition": "q92",
+   "n": 37,
+   "flagged_ai": 0.0811,
+   "called_original": 0.5676,
+   "inconclusive": 0.3514,
+   "mean_probability": 0.3182
+  },
+  {
+   "generator": "none",
+   "condition": "whatsapp",
+   "n": 37,
+   "flagged_ai": 0.1622,
+   "called_original": 0.4324,
+   "inconclusive": 0.4054,
+   "mean_probability": 0.4575
+  }
+ ],
+ "image_fusion": {
+  "features": [
+   "tracenet.p99",
+   "tracenet.area_over_0_8",
+   "tracenet.smooth_max",
+   "tracenet.blob_strength",
+   "tracenet.blob_area",
+   "properties.bits_per_pixel_stored",
+   "derived.log_bpp",
+   "derived.p99_x_log_bpp",
+   "properties.sharpness_laplacian_var"
+  ],
+  "mean": [
+   0.9022213541666665,
+   0.1046963541666666,
+   0.8993734375,
+   0.22067604166666674,
+   0.09044947916666662,
+   1.610755208333332,
+   0.27577832126077656,
+   0.2540469426191178,
+   418.2786458333337
+  ],
+  "scale": [
+   0.15272410733071654,
+   0.13103132583639265,
+   0.14298049872219537,
+   0.15939230651533332,
+   0.13913638408289744,
+   1.0441478344787718,
+   0.6449074954280097,
+   0.5934588551102584,
+   790.0309918954517
+  ],
+  "coef": [
+   0.2854826102337423,
+   -0.9050421489116834,
+   0.6076781358486534,
+   1.4867907211169782,
+   -0.43137652174950003,
+   -0.08424847470300127,
+   -0.23312456852259716,
+   0.23335850169422417,
+   -0.05287591975504328
+  ],
+  "intercept": 0.18060508206597584,
+  "t_low": 0.3943,
+  "t_high": 0.6837,
+  "fitted_on": "192 calibration images"
+ },
+ "pixel_fusion": {
+  "features": [
+   "npr_tiles",
+   "npr_tiles_blur6",
+   "safe_tiles",
+   "safe_tiles_blur6",
+   "pscc",
+   "pscc_blur6",
+   "noise",
+   "noise_blur6",
+   "residual",
+   "residual_blur6",
+   "cfa",
+   "cfa_blur6",
+   "ela",
+   "ela_blur6",
+   "double_jpeg",
+   "double_jpeg_blur6",
+   "jpeg_ghost",
+   "jpeg_ghost_blur6",
+   "spectral_tiles",
+   "spectral_tiles_blur6",
+   "tracenet",
+   "tracenet_blur6"
+  ],
+  "coef": [
+   0.09090597927570343,
+   -0.06951768696308136,
+   -0.23453207314014435,
+   0.12626509368419647,
+   0.13548700511455536,
+   -0.3879934549331665,
+   0.3710622787475586,
+   -0.1673465520143509,
+   0.0839134231209755,
+   0.17536865174770355,
+   0.0034741584677249193,
+   0.494132936000824,
+   -0.00886358693242073,
+   0.055485207587480545,
+   0.05463336408138275,
+   -0.1306774765253067,
+   0.06554748117923737,
+   -0.12807677686214447,
+   -1.1958681344985962,
+   1.3716270923614502,
+   -0.6350556015968323,
+   2.274442195892334
+  ],
+  "t_ai": 0.575,
+  "t_original": 0.3352,
+  "fitted_on": "198000 pixels from 192 calibration images"
+ }
+}

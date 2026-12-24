@@ -1,0 +1,645 @@
+{
+ "date": "2026-12-18",
+ "cross_validation": {
+  "protocol": "5-fold, grouped by camera, over all calibration and test photos of eval v4 (155 photos, 1133 images); each recipe refitted in every fold, thresholds from inner out-of-fold scores",
+  "detector_v3_recipe": {
+   "all": {
+    "n": 1133,
+    "n_photos": 155,
+    "false_positive_rate": 0.0559,
+    "false_negative_rate": 0.0928,
+    "inconclusive_rate": 0.391,
+    "ai_flagged_rate": 0.4491,
+    "real_cleared_rate": 0.6495,
+    "auc": 0.8748,
+    "fpr_95ci": [
+     0.0323,
+     0.0817
+    ],
+    "fnr_95ci": [
+     0.0682,
+     0.1212
+    ],
+    "inc_95ci": [
+     0.3533,
+     0.426
+    ]
+   },
+   "by_group": {
+    "camera": {
+     "n": 644,
+     "n_photos": 155,
+     "false_positive_rate": 0.0613,
+     "false_negative_rate": 0.0898,
+     "inconclusive_rate": 0.1599,
+     "ai_flagged_rate": 0.7126,
+     "real_cleared_rate": 0.8194
+    },
+    "shared": {
+     "n": 489,
+     "n_photos": 155,
+     "false_positive_rate": 0.0452,
+     "false_negative_rate": 0.0958,
+     "inconclusive_rate": 0.6953,
+     "ai_flagged_rate": 0.1856,
+     "real_cleared_rate": 0.3097
+    }
+   },
+   "by_generator": {
+    "fcf": {
+     "n": 128,
+     "n_photos": 64,
+     "false_positive_rate": null,
+     "false_negative_rate": 0.0703,
+     "inconclusive_rate": 0.4453,
+     "ai_flagged_rate": 0.4844,
+     "real_cleared_rate": null
+    },
+    "lama": {
+     "n": 116,
+     "n_photos": 58,
+     "false_positive_rate": null,
+     "false_negative_rate": 0.069,
+     "inconclusive_rate": 0.4138,
+     "ai_flagged_rate": 0.5172,
+     "real_cleared_rate": null
+    },
+    "ldm": {
+     "n": 58,
+     "n_photos": 29,
+     "false_positive_rate": null,
+     "false_negative_rate": 0.1724,
+     "inconclusive_rate": 0.5345,
+     "ai_flagged_rate": 0.2931,
+     "real_cleared_rate": null
+    },
+    "mat": {
+     "n": 112,
+     "n_photos": 56,
+     "false_positive_rate": null,
+     "false_negative_rate": 0.0982,
+     "inconclusive_rate": 0.4821,
+     "ai_flagged_rate": 0.4196,
+     "real_cleared_rate": null
+    },
+    "migan": {
+     "n": 122,
+     "n_photos": 61,
+     "false_positive_rate": null,
+     "false_negative_rate": 0.1148,
+     "inconclusive_rate": 0.4262,
+     "ai_flagged_rate": 0.459,
+     "real_cleared_rate": null
+    },
+    "zits": {
+     "n": 132,
+     "n_photos": 66,
+     "false_positive_rate": null,
+     "false_negative_rate": 0.0758,
+     "inconclusive_rate": 0.4848,
+     "ai_flagged_rate": 0.4394,
+     "real_cleared_rate": null
+    }
+   },
+   "soft_edge_edits": {
+    "n": 194,
+    "n_photos": 91,
+    "false_positive_rate": null,
+    "false_negative_rate": 0.1082,
+    "inconclusive_rate": 0.4227,
+    "ai_flagged_rate": 0.4691,
+    "real_cleared_rate": null
+   }
+  },
+  "detector_v4": {
+   "all": {
+    "n": 1133,
+    "n_photos": 155,
+    "false_positive_rate": 0.0387,
+    "false_negative_rate": 0.0913,
+    "inconclusive_rate": 0.3169,
+    "ai_flagged_rate": 0.5629,
+    "real_cleared_rate": 0.686,
+    "auc": 0.9041,
+    "fpr_95ci": [
+     0.0172,
+     0.0645
+    ],
+    "fnr_95ci": [
+     0.0691,
+     0.1162
+    ],
+    "inc_95ci": [
+     0.2851,
+     0.3477
+    ]
+   },
+   "by_group": {
+    "camera": {
+     "n": 644,
+     "n_photos": 155,
+     "false_positive_rate": 0.0452,
+     "false_negative_rate": 0.0988,
+     "inconclusive_rate": 0.0807,
+     "ai_flagged_rate": 0.8084,
+     "real_cleared_rate": 0.8871
+    },
+    "shared": {
+     "n": 489,
+     "n_photos": 155,
+     "false_positive_rate": 0.0258,
+     "false_negative_rate": 0.0838,
+     "inconclusive_rate": 0.6278,
+     "ai_flagged_rate": 0.3174,
+     "real_cleared_rate": 0.2839
+    }
+   },
+   "by_generator": {
+    "fcf": {
+     "n": 128,
+     "n_photos": 64,
+     "false_positive_rate": null,
+     "false_negative_rate": 0.0703,
+     "inconclusive_rate": 0.3281,
+     "ai_flagged_rate": 0.6016,
+     "real_cleared_rate": null
+    },
+    "lama": {
+     "n": 116,
+     "n_photos": 58,
+     "false_positive_rate": null,
+     "false_negative_rate": 0.0517,
+     "inconclusive_rate": 0.3362,
+     "ai_flagged_rate": 0.6121,
+     "real_cleared_rate": null
+    },
+    "ldm": {
+     "n": 58,
+     "n_photos": 29,
+     "false_positive_rate": null,
+     "false_negative_rate": 0.2069,
+     "inconclusive_rate": 0.3793,
+     "ai_flagged_rate": 0.4138,
+     "real_cleared_rate": null
+    },
+    "mat": {
+     "n": 112,
+     "n_photos": 56,
+     "false_positive_rate": null,
+     "false_negative_rate": 0.0982,
+     "inconclusive_rate": 0.3661,
+     "ai_flagged_rate": 0.5357,
+     "real_cleared_rate": null
+    },
+    "migan": {
+     "n": 122,
+     "n_photos": 61,
+     "false_positive_rate": null,
+     "false_negative_rate": 0.0492,
+     "inconclusive_rate": 0.3279,
+     "ai_flagged_rate": 0.623,
+     "real_cleared_rate": null
+    },
+    "zits": {
+     "n": 132,
+     "n_photos": 66,
+     "false_positive_rate": null,
+     "false_negative_rate": 0.1288,
+     "inconclusive_rate": 0.3561,
+     "ai_flagged_rate": 0.5152,
+     "real_cleared_rate": null
+    }
+   },
+   "soft_edge_edits": {
+    "n": 194,
+    "n_photos": 91,
+    "false_positive_rate": null,
+    "false_negative_rate": 0.0928,
+    "inconclusive_rate": 0.3247,
+    "ai_flagged_rate": 0.5825,
+    "real_cleared_rate": null
+   }
+  }
+ },
+ "fixed_split": {
+  "protocol": "fitted on the calibration split (84 photos), measured on the test split (71 photos, 517 images)",
+  "detector_v3_as_shipped": {
+   "all": {
+    "n": 517,
+    "fpr": 0.0469,
+    "fnr": 0.2368,
+    "inconclusive": 0.3153,
+    "ai_flagged": 0.3882,
+    "auc": 0.8479
+   },
+   "by_group": {
+    "camera": {
+     "n": 294,
+     "fpr": 0.007,
+     "fnr": 0.3684,
+     "inconclusive": 0.0952,
+     "ai_flagged": 0.5263,
+     "auc": 0.909
+    },
+    "shared": {
+     "n": 223,
+     "fpr": 0.1268,
+     "fnr": 0.1053,
+     "inconclusive": 0.6054,
+     "ai_flagged": 0.25,
+     "auc": 0.6963
+    }
+   },
+   "by_generator": {
+    "fcf": {
+     "n": 58,
+     "fpr": null,
+     "fnr": 0.1897,
+     "inconclusive": 0.3276,
+     "ai_flagged": 0.4828
+    },
+    "lama": {
+     "n": 48,
+     "fpr": null,
+     "fnr": 0.125,
+     "inconclusive": 0.4167,
+     "ai_flagged": 0.4583
+    },
+    "ldm": {
+     "n": 30,
+     "fpr": null,
+     "fnr": 0.4,
+     "inconclusive": 0.4,
+     "ai_flagged": 0.2
+    },
+    "mat": {
+     "n": 56,
+     "fpr": null,
+     "fnr": 0.25,
+     "inconclusive": 0.4286,
+     "ai_flagged": 0.3214
+    },
+    "migan": {
+     "n": 56,
+     "fpr": null,
+     "fnr": 0.25,
+     "inconclusive": 0.3393,
+     "ai_flagged": 0.4107
+    },
+    "zits": {
+     "n": 56,
+     "fpr": null,
+     "fnr": 0.2679,
+     "inconclusive": 0.3571,
+     "ai_flagged": 0.375
+    }
+   },
+   "soft_edge_edits": {
+    "n": 86,
+    "fpr": null,
+    "fnr": 0.2558,
+    "inconclusive": 0.2791,
+    "ai_flagged": 0.4651
+   },
+   "by_kind": {
+    "fcf_q92": {
+     "n": 29,
+     "fpr": null,
+     "fnr": 0.2759,
+     "inconclusive": 0.1034,
+     "ai_flagged": 0.6207
+    },
+    "fcf_wa": {
+     "n": 29,
+     "fpr": null,
+     "fnr": 0.1034,
+     "inconclusive": 0.5517,
+     "ai_flagged": 0.3448
+    },
+    "lama_q92": {
+     "n": 24,
+     "fpr": null,
+     "fnr": 0.125,
+     "inconclusive": 0.0833,
+     "ai_flagged": 0.7917
+    },
+    "lama_wa": {
+     "n": 24,
+     "fpr": null,
+     "fnr": 0.125,
+     "inconclusive": 0.75,
+     "ai_flagged": 0.125
+    },
+    "ldm_q92": {
+     "n": 15,
+     "fpr": null,
+     "fnr": 0.6667,
+     "inconclusive": 0.1333,
+     "ai_flagged": 0.2
+    },
+    "ldm_wa": {
+     "n": 15,
+     "fpr": null,
+     "fnr": 0.1333,
+     "inconclusive": 0.6667,
+     "ai_flagged": 0.2
+    },
+    "mat_q92": {
+     "n": 28,
+     "fpr": null,
+     "fnr": 0.3929,
+     "inconclusive": 0.1429,
+     "ai_flagged": 0.4643
+    },
+    "mat_wa": {
+     "n": 28,
+     "fpr": null,
+     "fnr": 0.1071,
+     "inconclusive": 0.7143,
+     "ai_flagged": 0.1786
+    },
+    "migan_q92": {
+     "n": 28,
+     "fpr": null,
+     "fnr": 0.3929,
+     "inconclusive": 0.0357,
+     "ai_flagged": 0.5714
+    },
+    "migan_wa": {
+     "n": 28,
+     "fpr": null,
+     "fnr": 0.1071,
+     "inconclusive": 0.6429,
+     "ai_flagged": 0.25
+    },
+    "real_orig": {
+     "n": 71,
+     "fpr": 0.0,
+     "fnr": null,
+     "inconclusive": 0.1549,
+     "ai_flagged": null
+    },
+    "real_q92": {
+     "n": 71,
+     "fpr": 0.0141,
+     "fnr": null,
+     "inconclusive": 0.0141,
+     "ai_flagged": null
+    },
+    "real_wa": {
+     "n": 71,
+     "fpr": 0.1268,
+     "fnr": null,
+     "inconclusive": 0.5211,
+     "ai_flagged": null
+    },
+    "zits_q92": {
+     "n": 28,
+     "fpr": null,
+     "fnr": 0.4643,
+     "inconclusive": 0.1429,
+     "ai_flagged": 0.3929
+    },
+    "zits_wa": {
+     "n": 28,
+     "fpr": null,
+     "fnr": 0.0714,
+     "inconclusive": 0.5714,
+     "ai_flagged": 0.3571
+    }
+   }
+  },
+  "detector_v4_fitted_on_calibration_only": {
+   "verdict": {
+    "n": 517,
+    "n_real": 213,
+    "n_ai": 304,
+    "false_positive_rate": 0.0798,
+    "false_negative_rate": 0.148,
+    "inconclusive_rate": 0.2998,
+    "ai_flagged_rate": 0.5263,
+    "real_cleared_rate": 0.6573,
+    "auc": 0.8602,
+    "fpr_95ci": [
+     0.0469,
+     0.1174
+    ],
+    "fnr_95ci": [
+     0.1086,
+     0.1875
+    ],
+    "thresholds": {
+     "no_ai_below": 0.7453,
+     "ai_above": 0.7563
+    },
+    "thresholds_by_group": {
+     "camera": {
+      "no_ai_below": 0.7453,
+      "ai_above": 0.7563
+     },
+     "shared": {
+      "no_ai_below": 0.3954,
+      "ai_above": 0.8913
+     }
+    },
+    "by_group": {
+     "camera": {
+      "n": 294,
+      "n_real": 142,
+      "n_ai": 152,
+      "false_positive_rate": 0.0845,
+      "false_negative_rate": 0.2434,
+      "inconclusive_rate": 0.017,
+      "ai_flagged_rate": 0.7566,
+      "real_cleared_rate": 0.8803
+     },
+     "shared": {
+      "n": 223,
+      "n_real": 71,
+      "n_ai": 152,
+      "false_positive_rate": 0.0704,
+      "false_negative_rate": 0.0526,
+      "inconclusive_rate": 0.6726,
+      "ai_flagged_rate": 0.2961,
+      "real_cleared_rate": 0.2113
+     }
+    }
+   },
+   "by_kind": {
+    "fcf_q92": {
+     "n": 29,
+     "n_real": 0,
+     "n_ai": 29,
+     "false_positive_rate": null,
+     "false_negative_rate": 0.1724,
+     "inconclusive_rate": 0.0,
+     "ai_flagged_rate": 0.8276,
+     "real_cleared_rate": null,
+     "mean_probability": 0.8436
+    },
+    "fcf_wa": {
+     "n": 29,
+     "n_real": 0,
+     "n_ai": 29,
+     "false_positive_rate": null,
+     "false_negative_rate": 0.0345,
+     "inconclusive_rate": 0.4828,
+     "ai_flagged_rate": 0.4828,
+     "real_cleared_rate": null,
+     "mean_probability": 0.8281
+    },
+    "lama_q92": {
+     "n": 24,
+     "n_real": 0,
+     "n_ai": 24,
+     "false_positive_rate": null,
+     "false_negative_rate": 0.0833,
+     "inconclusive_rate": 0.0,
+     "ai_flagged_rate": 0.9167,
+     "real_cleared_rate": null,
+     "mean_probability": 0.8989
+    },
+    "lama_wa": {
+     "n": 24,
+     "n_real": 0,
+     "n_ai": 24,
+     "false_positive_rate": null,
+     "false_negative_rate": 0.0417,
+     "inconclusive_rate": 0.75,
+     "ai_flagged_rate": 0.2083,
+     "real_cleared_rate": null,
+     "mean_probability": 0.7346
+    },
+    "ldm_q92": {
+     "n": 15,
+     "n_real": 0,
+     "n_ai": 15,
+     "false_positive_rate": null,
+     "false_negative_rate": 0.3333,
+     "inconclusive_rate": 0.0,
+     "ai_flagged_rate": 0.6667,
+     "real_cleared_rate": null,
+     "mean_probability": 0.6325
+    },
+    "ldm_wa": {
+     "n": 15,
+     "n_real": 0,
+     "n_ai": 15,
+     "false_positive_rate": null,
+     "false_negative_rate": 0.1333,
+     "inconclusive_rate": 0.8,
+     "ai_flagged_rate": 0.0667,
+     "real_cleared_rate": null,
+     "mean_probability": 0.6134
+    },
+    "mat_q92": {
+     "n": 28,
+     "n_real": 0,
+     "n_ai": 28,
+     "false_positive_rate": null,
+     "false_negative_rate": 0.25,
+     "inconclusive_rate": 0.0,
+     "ai_flagged_rate": 0.75,
+     "real_cleared_rate": null,
+     "mean_probability": 0.8052
+    },
+    "mat_wa": {
+     "n": 28,
+     "n_real": 0,
+     "n_ai": 28,
+     "false_positive_rate": null,
+     "false_negative_rate": 0.0714,
+     "inconclusive_rate": 0.7143,
+     "ai_flagged_rate": 0.2143,
+     "real_cleared_rate": null,
+     "mean_probability": 0.7485
+    },
+    "migan_q92": {
+     "n": 28,
+     "n_real": 0,
+     "n_ai": 28,
+     "false_positive_rate": null,
+     "false_negative_rate": 0.1786,
+     "inconclusive_rate": 0.0,
+     "ai_flagged_rate": 0.8214,
+     "real_cleared_rate": null,
+     "mean_probability": 0.8827
+    },
+    "migan_wa": {
+     "n": 28,
+     "n_real": 0,
+     "n_ai": 28,
+     "false_positive_rate": null,
+     "false_negative_rate": 0.0714,
+     "inconclusive_rate": 0.5714,
+     "ai_flagged_rate": 0.3571,
+     "real_cleared_rate": null,
+     "mean_probability": 0.7756
+    },
+    "real_orig": {
+     "n": 71,
+     "n_real": 71,
+     "n_ai": 0,
+     "false_positive_rate": 0.0704,
+     "false_negative_rate": null,
+     "inconclusive_rate": 0.0563,
+     "ai_flagged_rate": null,
+     "real_cleared_rate": 0.8732,
+     "mean_probability": 0.1903
+    },
+    "real_q92": {
+     "n": 71,
+     "n_real": 71,
+     "n_ai": 0,
+     "false_positive_rate": 0.0986,
+     "false_negative_rate": null,
+     "inconclusive_rate": 0.0141,
+     "ai_flagged_rate": null,
+     "real_cleared_rate": 0.8873,
+     "mean_probability": 0.2036
+    },
+    "real_wa": {
+     "n": 71,
+     "n_real": 71,
+     "n_ai": 0,
+     "false_positive_rate": 0.0704,
+     "false_negative_rate": null,
+     "inconclusive_rate": 0.7183,
+     "ai_flagged_rate": null,
+     "real_cleared_rate": 0.2113,
+     "mean_probability": 0.5893
+    },
+    "zits_q92": {
+     "n": 28,
+     "n_real": 0,
+     "n_ai": 28,
+     "false_positive_rate": null,
+     "false_negative_rate": 0.4643,
+     "inconclusive_rate": 0.0,
+     "ai_flagged_rate": 0.5357,
+     "real_cleared_rate": null,
+     "mean_probability": 0.6363
+    },
+    "zits_wa": {
+     "n": 28,
+     "n_real": 0,
+     "n_ai": 28,
+     "false_positive_rate": null,
+     "false_negative_rate": 0.0,
+     "inconclusive_rate": 0.6786,
+     "ai_flagged_rate": 0.3214,
+     "real_cleared_rate": null,
+     "mean_probability": 0.7895
+    }
+   },
+   "localization": {
+    "edits": 304,
+    "mean_inside_edit": 0.7439,
+    "mean_outside_edit": 0.3013,
+    "edits_inside_above_outside_p99": 0.3026,
+    "mean_f1_red_area_vs_true_edit": 0.3622,
+    "mean_iou_red_area_vs_true_edit": 0.2651
+   }
+  }
+ }
+}
